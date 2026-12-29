@@ -1,0 +1,1116 @@
+/* Neon Core's only visible UI: the shared launcher stack. Positions the extensions' own buttons. */
+#neon-core-launcher-stack {
+  position: fixed;
+  right: 18px;
+  bottom: 88px;
+  z-index: 2998;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  pointer-events: none;
+}
+
+#neon-core-launcher-stack > * {
+  position: static !important;
+  right: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  left: auto !important;
+  margin: 0 !important;
+  flex: 0 0 auto;
+  pointer-events: auto;
+}
+
+@media (max-width: 700px) {
+  #neon-core-launcher-stack {
+    right: 14px;
+    bottom: 76px;
+  }
+}
+
+/* Phone-width dropdown (v0.4.0). SillyTavern switches to its full-width mobile layout at
+   1000px, which covers the floating stack, so below that the stack is hidden and one
+   "Neon" button just above the message box opens a menu upward instead. Colors come only
+   from SillyTavern's theme (menu_button / list-group classes and SmartTheme variables), so
+   it follows whatever theme is active. */
+#neon-core-mobile-launcher {
+  display: none;
+}
+
+/* ST's .list-group sets display:flex, which beats the [hidden] attribute, so hiding has to
+   be forced here or the menu never closes. */
+#neon-core-mobile-launcher[hidden],
+#neon-core-mobile-launcher .neon-core-mobile-menu[hidden] {
+  display: none !important;
+}
+
+@media screen and (max-width: 1000px) {
+  #neon-core-launcher-stack {
+    display: none !important;
+  }
+
+  /* index.js measures ST's bottom bar (#form_sheld) and sets --neon-core-launcher-bottom: the
+     right end of the last quick-reply row when it has room, else just above the bar.
+     --formSheldHeight is only the fallback. z-index 35 keeps it above #form_sheld (30). */
+  #neon-core-mobile-launcher:not([hidden]) {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    position: absolute;
+    bottom: var(--neon-core-launcher-bottom, calc(var(--formSheldHeight, 110px) + 10px));
+    right: 10px;
+    z-index: 35;
+  }
+
+  #neon-core-mobile-launcher.neon-core-mobile-fixed:not([hidden]) {
+    position: fixed;
+    z-index: 30;
+  }
+
+  #neon-core-mobile-launcher .neon-core-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    margin: 0;
+    padding: 4px 10px;
+    font-size: calc(var(--mainFontSize, 15px) * 0.9);
+    white-space: nowrap;
+  }
+
+  #neon-core-mobile-launcher .neon-core-mobile-chevron {
+    font-size: 0.75em;
+    transition: transform 0.15s ease;
+  }
+
+  #neon-core-mobile-launcher.open .neon-core-mobile-chevron {
+    transform: rotate(180deg);
+  }
+
+  #neon-core-mobile-launcher .neon-core-mobile-menu:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    min-width: 170px;
+    margin-bottom: 6px;
+    padding: 4px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    background-color: var(--SmartThemeBlurTintColor);
+    backdrop-filter: blur(var(--SmartThemeBlurStrength, 10px));
+    -webkit-backdrop-filter: blur(var(--SmartThemeBlurStrength, 10px));
+    box-shadow: 0 0 var(--SmartThemeShadowWidth, 2px) var(--SmartThemeShadowColor, transparent);
+  }
+
+  #neon-core-mobile-launcher .neon-core-mobile-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--SmartThemeBodyColor);
+    font: inherit;
+    font-size: var(--mainFontSize, 15px);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  #neon-core-mobile-launcher .neon-core-mobile-item:hover,
+  #neon-core-mobile-launcher .neon-core-mobile-item:focus-visible {
+    background-color: var(--white30a, rgba(255, 255, 255, 0.15));
+  }
+
+  #neon-core-mobile-launcher .neon-core-mobile-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25em;
+    color: var(--SmartThemeQuoteColor, currentColor);
+  }
+
+  #neon-core-mobile-launcher .neon-core-mobile-icon svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+}
+
+/* M0: the Neon Core drawer in the Extensions panel (migration backups, unmatched data). */
+.neon-core-settings-body h4 {
+  margin: 10px 0 4px;
+}
+
+.neon-core-settings-body p {
+  margin: 4px 0;
+}
+
+.neon-core-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 0.5.6: a row's buttons share its width and never shrink below their label (SillyTavern's
+   menu_button can shrink to one word per line in a flex row). */
+.neon-core-settings-actions > .menu_button {
+  flex: 1 1 auto;
+  min-width: max-content;
+  justify-content: center;
+}
+
+.neon-core-unmatched,
+.neon-core-backups {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+}
+
+.neon-core-unmatched li,
+.neon-core-backups li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.3));
+  /* 0.5.9: in a narrow drawer (or on a phone) the buttons move onto their own line under the
+     details instead of squeezing them into a thin column or running off the edge. */
+  flex-wrap: wrap;
+}
+
+.neon-core-unmatched li > span:first-child,
+.neon-core-backups li > span:first-child {
+  flex: 1 1 14em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* M1: Restore and Download beside each backup (0.5.9: right-aligned on their own line when they wrap). */
+.neon-core-buttons,
+.neon-core-unmatched li > .menu_button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.neon-core-buttons .menu_button[disabled],
+.neon-core-buttons .menu_button.disabled {
+  opacity: 0.45 !important;
+  filter: grayscale(1) !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+/* 0.5.4: backups grouped by chat, the newest shown, older ones folded away. */
+.neon-core-backup-chat {
+  margin: 8px 0;
+  padding: 6px 8px;
+  border: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.3));
+  border-radius: 8px;
+}
+
+.neon-core-backup-chat .neon-core-backups li:last-child {
+  border-bottom: none;
+}
+
+.neon-core-older > summary {
+  list-style: none;
+  cursor: pointer;
+  opacity: 0.8;
+  font-size: 0.9em;
+  padding: 2px 0;
+}
+
+.neon-core-older > summary::-webkit-details-marker {
+  display: none;
+}
+
+.neon-core-older > summary::before {
+  content: '▸ ';
+}
+
+.neon-core-older[open] > summary::before {
+  content: '▾ ';
+}
+
+/* 0.6.2: the scene bar in the chat, a row attached to the AI's hearts bar (one outline). The bar's
+   own styles come from its regex, inline, hence !important. */
+.mes_text .neon-core-hidden {
+  display: none !important;
+}
+
+.mes_text .neon-core-scene-bar {
+  display: inline-block !important;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.mes_text .neon-core-scene-bar > span {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.mes_text .neon-core-scene-bar > span:empty {
+  display: none;
+}
+
+.mes_text .neon-core-scene-alone {
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.45));
+  border-radius: 8px;
+  font-size: 0.85em;
+}
+
+.mes_text .neon-core-scene {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  line-height: 1.5;
+  color: var(--SmartThemeBodyColor, inherit);
+}
+
+.mes_text .neon-core-scene-bar > .neon-core-scene {
+  margin: 4px -10px -4px;
+  padding: 4px 10px;
+  border-top: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, 0.45));
+}
+
+.mes_text .neon-core-scene-part {
+  opacity: 0.8;
+}
+
+/* !important: the LITE scene bar's style hides every empty span in its box. */
+.mes_text .neon-core-scene-part > .fa-solid {
+  display: inline-block !important;
+  margin-right: 2px;
+  font-size: 0.9em;
+  color: var(--SmartThemeQuoteColor, inherit);
+}
+
+.mes_text .neon-core-scene-note {
+  opacity: 0.65;
+  font-style: italic;
+}
+
+/* 0.6.3: a click on the row opens the Core panel. */
+.mes_text .neon-core-scene {
+  cursor: pointer;
+}
+
+/* 0.6.3: Core's button (first in the stack) and its panel, in Neon Digital's look. */
+#neon-core-launcher,
+#neon-core-overlay {
+  --nc-accent: var(--SmartThemeQuoteColor, #00f5ff);
+  --nc-text: var(--SmartThemeBodyColor, #e6f7ff);
+  --nc-solid: rgb(from var(--SmartThemeBlurTintColor, #03171c) r g b / 1);
+  --nc-box: color-mix(in srgb, var(--nc-solid) 93%, var(--nc-text) 7%);
+  --nc-muted: color-mix(in srgb, var(--nc-text) 66%, transparent);
+  --nc-soft: color-mix(in srgb, var(--SmartThemeBlurTintColor, #03171c) 86%, var(--nc-accent) 14%);
+  --nc-line: color-mix(in srgb, var(--nc-text) 12%, transparent);
+  --nc-edge: color-mix(in srgb, var(--nc-accent) 60%, transparent);
+}
+
+#neon-core-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 13px;
+  color: var(--nc-text);
+  background: color-mix(in srgb, var(--nc-accent) 18%, var(--SmartThemeBlurTintColor, #03171c) 82%);
+  border: 1px solid var(--nc-accent);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35),
+    0 0 8px color-mix(in srgb, var(--nc-accent) 90%, transparent),
+    0 0 20px color-mix(in srgb, var(--nc-accent) 45%, transparent);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#neon-core-launcher:hover {
+  transform: translateY(-1px);
+}
+
+#neon-core-overlay[hidden],
+#neon-core-overlay [hidden] {
+  display: none !important;
+}
+
+/* Explicit viewport size: SillyTavern's html transform collapses a fixed box sized by inset alone on phones. */
+#neon-core-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(0, 0, 0, .46);
+  backdrop-filter: blur(3px);
+  color: var(--nc-text);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: left;
+}
+
+#neon-core-overlay * {
+  box-sizing: border-box;
+}
+
+#neon-core-panel {
+  width: min(680px, 94vw);
+  height: 100%;
+  overflow: auto;
+  padding: 20px;
+  outline: none;
+  background: var(--SmartThemeBlurTintColor, #041418);
+  border-left: 1px solid color-mix(in srgb, var(--nc-accent) 28%, transparent);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(var(--SmartThemeBlurStrength, 12px));
+  -webkit-backdrop-filter: blur(var(--SmartThemeBlurStrength, 12px));
+}
+
+#neon-core-overlay button,
+#neon-core-overlay input,
+#neon-core-overlay textarea,
+#neon-core-overlay select {
+  font: inherit;
+  color: var(--nc-text);
+}
+
+#neon-core-overlay button {
+  cursor: pointer;
+}
+
+#neon-core-overlay button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.neon-core-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.neon-core-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.neon-core-sub,
+.neon-core-note {
+  font-size: 12px;
+  color: var(--nc-muted);
+}
+
+#neon-core-overlay .neon-core-note {
+  margin: 4px 0 0;
+}
+
+#neon-core-overlay .neon-core-close {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--nc-line);
+  border-radius: 50%;
+  background: var(--nc-soft);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.neon-core-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 14px 0;
+  overflow-x: auto;
+}
+
+#neon-core-overlay .neon-core-tabs button {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid var(--nc-line);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* !important: a theme that colours every button would hide which tab is open. */
+#neon-core-overlay .neon-core-tabs button:not(.on) {
+  border-color: var(--nc-line) !important;
+  background: var(--nc-soft) !important;
+  color: var(--nc-muted) !important;
+  -webkit-text-fill-color: var(--nc-muted) !important;
+  box-shadow: none !important;
+}
+
+#neon-core-overlay .neon-core-tabs .on {
+  border-color: var(--nc-accent) !important;
+  background: color-mix(in srgb, var(--nc-accent) 32%, var(--nc-box)) !important;
+  color: var(--nc-text) !important;
+  -webkit-text-fill-color: var(--nc-text) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--nc-accent) 45%, transparent) !important;
+}
+
+.neon-core-card,
+.neon-core-saved {
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid var(--nc-line);
+  border-radius: 15px;
+  background: var(--nc-box);
+}
+
+.neon-core-saved {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+}
+
+.neon-core-card.ask {
+  border-color: rgba(255, 190, 80, .42);
+}
+
+#neon-core-overlay .neon-core-eyebrow {
+  margin: 0 0 4px;
+  color: color-mix(in srgb, #ffd48a 40%, var(--nc-text));
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.neon-core-row {
+  display: grid;
+  grid-template-columns: 104px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid var(--nc-line);
+}
+
+.neon-core-card > b + .neon-core-row,
+.neon-core-card > .neon-core-note + .neon-core-row {
+  border-top: 0;
+}
+
+/* A corrected part has two: Change and Undo. */
+.neon-core-row-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.neon-core-key {
+  color: var(--nc-muted);
+  font-size: 12px;
+}
+
+.neon-core-key > .fa-solid {
+  display: inline-block;
+  width: 20px;
+  color: var(--nc-accent);
+}
+
+.neon-core-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.neon-core-value.unset {
+  color: var(--nc-muted);
+}
+
+.neon-core-value small,
+.neon-core-option small {
+  display: block;
+  color: var(--nc-muted);
+  font-size: 12px;
+}
+
+.neon-core-fixed {
+  color: var(--nc-accent);
+  white-space: nowrap;
+}
+
+.neon-core-fixed > .fa-solid {
+  font-size: .85em;
+}
+
+#neon-core-overlay .neon-core-btn {
+  padding: 7px 11px;
+  border: 1px solid color-mix(in srgb, var(--nc-accent) 28%, transparent);
+  border-radius: 10px;
+  background: var(--nc-box);
+  font-size: 12.5px;
+}
+
+#neon-core-overlay .neon-core-btn.main {
+  border-color: var(--nc-accent);
+  background: color-mix(in srgb, var(--nc-accent) 16%, var(--nc-box));
+}
+
+#neon-core-overlay .neon-core-btn.small {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+/* Delete permanently (PL1). */
+#neon-core-overlay .neon-core-btn.danger {
+  border-color: color-mix(in srgb, #ff4d6d 60%, var(--nc-text) 10%);
+}
+
+.neon-core-goes {
+  margin: 6px 0 10px;
+  padding-left: 22px;
+}
+
+.neon-core-goes li {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.neon-core-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.neon-core-option {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-top: 7px;
+  padding: 9px 10px;
+  border: 1px solid var(--nc-line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.neon-core-option.on {
+  border-color: var(--nc-accent);
+}
+
+#neon-core-overlay input[type="radio"],
+#neon-core-overlay input[type="checkbox"] {
+  flex: none;
+  margin: 3px 0 0;
+  accent-color: var(--nc-accent);
+}
+
+.neon-core-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 8px;
+}
+
+.neon-core-switches label {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+/* The corrections. */
+#neon-core-dialog-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .72);
+}
+
+.neon-core-dialog {
+  width: min(520px, 100%);
+  box-sizing: border-box;
+  max-height: 92vh;
+  overflow: auto;
+  padding: 16px;
+  outline: none;
+  border: 1px solid color-mix(in srgb, var(--nc-text) 14%, transparent);
+  border-radius: 20px;
+  background: var(--nc-box);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .5);
+}
+
+.neon-core-dialog .neon-core-head b {
+  font-size: 16px;
+}
+
+.neon-core-field {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.neon-core-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.neon-core-grid.one {
+  grid-template-columns: 1fr;
+}
+
+.neon-core-grid label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.neon-core-length {
+  display: grid;
+  grid-template-columns: 90px 130px;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#neon-core-overlay input[type="text"],
+#neon-core-overlay textarea,
+#neon-core-overlay select,
+#neon-core-overlay .neon-core-drop {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--nc-edge);
+  border-radius: 8px;
+  background-color: var(--nc-box);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#neon-core-overlay input::placeholder {
+  color: var(--nc-muted);
+  opacity: 1;
+}
+
+#neon-core-overlay .neon-core-drop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+
+#neon-core-overlay .neon-core-drop > input {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  outline: none;
+}
+
+#neon-core-overlay .neon-core-drop:focus-within {
+  border-color: var(--nc-accent);
+}
+
+#neon-core-overlay .neon-core-drop > button {
+  margin: -8px -10px;
+  padding: 8px 12px;
+  border: 0;
+  background: none;
+}
+
+.neon-core-arrow {
+  margin-left: auto;
+}
+
+.neon-core-drop > .fa-solid,
+.neon-core-list .fa-solid {
+  flex: none;
+  width: 20px;
+  color: var(--nc-accent);
+  text-align: center;
+}
+
+.neon-core-list {
+  max-height: 300px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--nc-edge);
+  border-radius: 8px;
+  background: var(--nc-box);
+}
+
+#neon-core-overlay .neon-core-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-size: 14px;
+  text-align: left;
+}
+
+#neon-core-overlay .neon-core-list button.sub {
+  padding-left: 36px;
+}
+
+#neon-core-overlay .neon-core-list button:hover,
+#neon-core-overlay .neon-core-list button:focus-visible,
+#neon-core-overlay .neon-core-list button.on {
+  background: color-mix(in srgb, var(--nc-accent) 20%, var(--nc-box));
+}
+
+.neon-core-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.neon-core-chip {
+  padding: 4px 6px 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--nc-accent) 34%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nc-accent) 20%, var(--nc-box));
+  font-size: 13px;
+}
+
+#neon-core-overlay .neon-core-chip button {
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--nc-muted);
+}
+
+#neon-core-overlay .neon-core-error {
+  margin: 8px 0 0;
+  color: color-mix(in srgb, #ffadb9 40%, var(--nc-text));
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  #neon-core-panel {
+    width: 100vw;
+    padding: 15px;
+  }
+
+  #neon-core-dialog-layer {
+    padding: 10px;
+  }
+
+  .neon-core-row {
+    grid-template-columns: 96px 1fr auto;
+    gap: 8px;
+  }
+
+  .neon-core-row-buttons {
+    flex-direction: column;
+  }
+}
+
+/* 0.6.4: the number of questions waiting, on a Neon button, in the phone menu and on a tab. */
+/* Themes may colour every button and what is in it with !important; the number stays readable. */
+.neon-core-count.neon-core-count.neon-core-count {
+  flex: none;
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ffd48a !important;
+  color: #231700 !important;
+  -webkit-text-fill-color: #231700 !important;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+
+#neon-core-mobile-launcher .neon-core-mobile-item .neon-core-count {
+  margin-left: auto;
+}
+
+/* 0.6.4: the timeline. */
+.neon-core-older-days {
+  position: sticky;
+  top: -20px;
+  z-index: 1;
+  margin: -14px -14px 0;
+  padding: 14px 14px 10px;
+  border-radius: 15px 15px 0 0;
+  background: var(--nc-box);
+}
+
+.neon-core-day {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.neon-core-day:first-child,
+.neon-core-older-days + .neon-core-day {
+  margin-top: 0;
+}
+
+.neon-core-day small {
+  margin-left: 6px;
+  color: var(--nc-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.neon-core-stay {
+  display: grid;
+  grid-template-columns: 78px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 7px 0;
+  border-top: 1px solid var(--nc-line);
+}
+
+.neon-core-stay time > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.neon-core-stay > .neon-core-ends {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--nc-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.neon-core-stay > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.neon-core-stay > .unset {
+  color: var(--nc-muted);
+}
+
+.neon-core-stay time {
+  color: var(--nc-accent);
+  font-size: 12.5px;
+}
+
+.neon-core-stay small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  color: var(--nc-muted);
+  font-size: 12px;
+}
+
+.neon-core-stay .fa-solid {
+  color: var(--nc-accent);
+  font-size: .9em;
+}
+
+/* 0.6.10: the people. */
+.neon-core-place > span > .neon-core-uses {
+  display: block;
+  margin-top: 3px;
+}
+
+#neon-core-overlay .neon-core-removed > .neon-core-note {
+  margin-bottom: 10px;
+}
+
+.neon-core-removed > .neon-core-card:last-child {
+  margin-bottom: 0;
+}
+
+#neon-core-overlay .neon-core-fold {
+  padding: 0;
+  border: 0;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--nc-text) !important;
+  -webkit-text-fill-color: var(--nc-text) !important;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 0.7.0: who knows what. */
+.neon-core-knower {
+  cursor: pointer;
+}
+
+.neon-core-knower > small {
+  flex: 0 0 auto;
+}
+
+.neon-core-fact {
+  margin-top: 8px;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--nc-line);
+  overflow-wrap: anywhere;
+}
+
+.neon-core-fact-from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 5px;
+}
+
+.neon-core-fact-from small {
+  color: var(--nc-muted);
+  font-size: 12px;
+}
+
+/* 0.7.1: your own changes to them. */
+.neon-core-chip > [role="button"] {
+  padding: 0 6px;
+  color: var(--nc-muted);
+  cursor: pointer;
+}
+
+.neon-core-fact-do {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.neon-core-knower ~ .neon-core-saved {
+  margin: 8px 0 0;
+}
+
+#neon-core-overlay textarea.neon-core-words {
+  min-height: 0;
+  max-height: 40vh;
+  field-sizing: content;
+  resize: vertical;
+}
+
+/* 0.6.4: the places. */
+.neon-core-card.place {
+  margin-bottom: 9px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--nc-soft);
+}
+
+.neon-core-place {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.neon-core-place > span,
+.neon-core-rooms > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.neon-core-place small,
+.neon-core-rooms small {
+  color: var(--nc-muted);
+  font-size: 12px;
+}
+
+.neon-core-rooms {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 0 4px;
+  padding-left: 12px;
+  border-left: 2px solid color-mix(in srgb, var(--nc-accent) 35%, transparent);
+  font-size: 13px;
+}
+
+.neon-core-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  margin-top: 3px;
+}
+
+.neon-core-pair {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.neon-core-grid.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.neon-core-grid.two > label {
+  align-content: end;
+}
+
+#neon-core-overlay input:disabled {
+  opacity: .45;
+}
+
+@media (max-width: 700px) {
+  .neon-core-older-days {
+    top: -15px;
+  }
+
+  .neon-core-tabs {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  #neon-core-overlay .neon-core-tabs button {
+    padding: 8px 9px;
+  }
+
+  .neon-core-stay {
+    grid-template-columns: 74px 1fr;
+  }
+
+  .neon-core-stay > .neon-core-ends {
+    grid-column: 2;
+  }
+
+  .neon-core-saved {
+    flex-wrap: wrap;
+  }
+}
+
+/* Every color in the panels and pop-ups comes from the SillyTavern theme, so they read on dark and
+   light themes. "solid" is the theme's panel color without its see-through part; "box" is a card on it. */
+#neon-core-panel {
+  background: var(--nc-solid);
+}
+
+.neon-core-dialog {
+  background: var(--nc-solid);
+}
+
+.neon-core-notes .neon-core-row {
+  grid-template-columns: 1fr auto;
+}

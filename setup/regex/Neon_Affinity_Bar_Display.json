@@ -1,0 +1,17 @@
+{
+    "id": "7f3a1c2e-5b8d-4e61-9a0f-aff1d15b1a01",
+    "scriptName": "Affinity Bar (display)",
+    "findRegex": "/<aff>\\s*T\\s*[[{]?\\s*(-?\\d+)\\s*[\\]}]?\\s*,?\\s*A\\s*[[{]?\\s*(-?\\d+)\\s*[\\]}]?\\s*,?\\s*J\\s*[[{]?\\s*(-?\\d+)\\s*[\\]}]?\\s*,?\\s*H\\s*[[{]?\\s*(-?\\d+)\\s*[\\]}]?\\s*(?:\\|\\s*\\[?([^<\\]|]*?)\\]?\\s*)?(?:\\|\\s*\\[?([^<\\]|]*?)\\]?\\s*)?<\\/aff>/gi",
+    "replaceString": "<style>.aff-time{opacity:0.7;font-size:0.95em;padding-left:10px;border-left:1px solid var(--SmartThemeBorderColor, rgba(255,77,93,0.45));}.aff-time:empty{display:none;}</style><div style=\"display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;padding:4px 10px;border:1px solid var(--SmartThemeBorderColor, rgba(255,77,93,0.45));border-radius:8px;background:transparent;font-size:0.85em;line-height:1.4;color:var(--SmartThemeBodyColor, inherit);\"><span title=\"Heart Score\" style=\"color:var(--SmartThemeQuoteColor, #ff4d5d);font-weight:600;\">💗 $4</span><span title=\"Trust\">🤝 $1</span><span title=\"Arousal\">🔥 $2</span><span title=\"Jealousy\">🤬 $3</span><span style=\"color:var(--SmartThemeEmColor, inherit);opacity:0.8;font-style:italic;\">$5</span><span class=\"aff-time\" title=\"In-world date &amp; time\">$6</span></div>",
+    "trimStrings": [],
+    "placement": [
+        2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+}

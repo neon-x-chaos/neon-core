@@ -1,0 +1,17 @@
+{
+    "id": "7f3a1c2e-5b8d-4e61-9a0f-5ce9e1b1a002",
+    "scriptName": "Scene line (strip old from prompt)",
+    "findRegex": "/\\s*^[ \\t*_`]*\\[[ \\t]*Scene[ \\t]*\\|[^\\]\\n]*\\]?[ \\t*_`]*$/gim",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+        2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": 8,
+    "maxDepth": null
+}

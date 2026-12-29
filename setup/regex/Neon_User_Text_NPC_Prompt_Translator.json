@@ -1,0 +1,17 @@
+{
+    "id": "4ab23787-cdcf-4174-87a5-4a6244ad546a",
+    "scriptName": "Neon User Text — NPC Prompt Translator",
+    "findRegex": "/<NEONTEXT\\b(?=[^>]*\\sowner=\"([^\"]+)\")(?=[^>]*\\scontact=\"([^\"]*)\")[^>]*>\\s*([\\s\\S]*?)\\s*<\\/NEONTEXT>/gi",
+    "replaceString": "[Digital text message sent by $1 to $2]\n$3",
+    "trimStrings": [],
+    "placement": [
+        1
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+}

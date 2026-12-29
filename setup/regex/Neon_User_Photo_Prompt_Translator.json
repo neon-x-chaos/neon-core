@@ -1,0 +1,15 @@
+{
+    "id": "a4b5c6d7-8901-4abc-bdef-234567890123",
+    "scriptName": "Neon User Photo — Prompt Translator",
+    "findRegex": "/<NEONPHOTO\\b(?=[^>]*\\scontact=\"([^\"]*)\")(?=[^>]*\\sowner=\"([^\"]*)\")[^>]*>\\s*([\\s\\S]*?)\\s*<\\/NEONPHOTO>/gi",
+    "replaceString": "[Photo sent by $2 to $1]\n$3",
+    "trimStrings": [],
+    "placement": [1],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+}

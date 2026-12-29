@@ -1,0 +1,17 @@
+{
+    "id": "7f3a1c2e-5b8d-4e61-9a0f-aff1d15b1a02",
+    "scriptName": "Affinity Bar (strip old from prompt)",
+    "findRegex": "/\\s*<aff>[\\s\\S]*?<\\/aff>|\\s*^[ \\t*_]*T[ \\t]*[[{]?[ \\t]*-?\\d+[ \\t]*[\\]}]?[ \\t]*,?[ \\t]*A[ \\t]*[[{]?[ \\t]*-?\\d+[ \\t]*[\\]}]?[ \\t]*,?[ \\t]*J[ \\t]*[[{]?[ \\t]*-?\\d+[ \\t]*[\\]}]?[ \\t]*,?[ \\t]*H[ \\t]*[[{]?[ \\t]*-?\\d+[ \\t]*[\\]}]?(?:[ \\t]*\\|[^\\n]*)?[ \\t*_]*$/gim",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+        2
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": 8,
+    "maxDepth": null
+}

@@ -1,0 +1,17 @@
+{
+    "id": "f5c6d7e8-9012-4abc-bdef-345678901234",
+    "scriptName": "Neon User Photo — iMessage Renderer",
+    "findRegex": "/<NEONPHOTO\\s+[^>]*id=\"([^\"]+)\"[^>]*contact=\"([^\"]*)\"[^>]*>\\s*([\\s\\S]*?)\\s*<\\/NEONPHOTO>/gi",
+    "replaceString": "<div class=\"neon-photo-render-target\" data-neon-photo-id=\"$1\" data-neon-photo-contact=\"$2\"><div class=\"neon-photo-render-fallback\">📷 Loading photo…</div></div>",
+    "trimStrings": [],
+    "placement": [
+        1
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+}

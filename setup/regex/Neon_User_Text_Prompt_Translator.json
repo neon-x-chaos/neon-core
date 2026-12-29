@@ -1,0 +1,17 @@
+{
+    "id": "d13e6f8f-cf6a-447f-a4aa-0aafbb13d2ab",
+    "scriptName": "Neon User Text — Prompt Translator",
+    "findRegex": "/<NEONTEXT\\b(?![^>]*\\sowner=\"[^\"])(?=[^>]*\\scontact=\"([^\"]*)\")[^>]*>\\s*([\\s\\S]*?)\\s*<\\/NEONTEXT>/gi",
+    "replaceString": "[Digital text message sent by {{user}} to $1]\n$2",
+    "trimStrings": [],
+    "placement": [
+        1
+    ],
+    "disabled": false,
+    "markdownOnly": false,
+    "promptOnly": true,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+}

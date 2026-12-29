@@ -1,0 +1,17 @@
+{
+    "id": "572c12bd-7ed0-4e63-a4a4-d808834ce265",
+    "scriptName": "Neon User Text — iMessage Renderer",
+    "findRegex": "/<NEONTEXT\\s+contact=\"([^\"]*)\">\\s*([\\s\\S]*?)\\s*<\\/NEONTEXT>/gi",
+    "replaceString": "<style>\n.neon-user-phone{box-sizing:border-box;width:min(100%,560px);margin:14px auto;padding:18px 16px 20px;background:#050505;border:1px solid rgba(255,255,255,.10);border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.28);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;color:#f5f5f7;overflow:hidden}\n.neon-user-phone *{box-sizing:border-box}\n.neon-user-head{text-align:center;color:#a9a9af;font-size:14px;letter-spacing:.02em;padding:0 6px 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px}\n.neon-user-body{display:flex;flex-direction:column;gap:8px}\n.neon-user-msg{align-self:flex-end;max-width:82%;padding:10px 13px;border-radius:18px;border-bottom-right-radius:7px;background:#0a84ff;color:#fff;font-size:15px;line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere}\n</style><div class=\"neon-user-phone\"><div class=\"neon-user-head\">iMessage · $1</div><div class=\"neon-user-body\"><div class=\"neon-user-msg\">$2</div></div></div>",
+    "trimStrings": [],
+    "placement": [
+        1
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+}
